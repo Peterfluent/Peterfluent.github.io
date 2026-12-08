@@ -1,4 +1,4 @@
-# Noble Rank Digital Service LLC — Book Website (Amazon Optimization)
+# Noble Rank Studios — Book Website (Amazon Optimization)
 
 Four-page static site, no build step, no dependencies beyond Google Fonts.
 
