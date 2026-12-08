@@ -46,13 +46,13 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // Contact form validation (front-end).
-  // At launch, connect the form to an endpoint (Netlify Forms is already
-  // enabled via data-netlify="true" on the form element, or replace with
-  // the studio's chosen form handler).
+  // Contact form validation + mailto hand-off.
+  // The form opens the visitor's own email app with the message pre-written
+  // to the studio inbox, so an enquiry can never be lost silently.
   var form = document.getElementById("contact-form");
   if (form) {
     form.addEventListener("submit", function (event) {
+      event.preventDefault();
       var valid = true;
       form.querySelectorAll("[required]").forEach(function (field) {
         field.classList.remove("field-error");
@@ -66,15 +66,28 @@ document.addEventListener("DOMContentLoaded", function () {
           valid = false;
         }
       });
-      if (!valid) {
-        event.preventDefault();
-        return;
+      if (!valid) return;
+
+      function val(id) {
+        var el = document.getElementById(id);
+        return el ? el.value.trim() : "";
       }
+      var subject = "Website enquiry — " + (val("cf-service") || "General");
+      var body = [
+        "Name: " + val("cf-name"),
+        "Email: " + val("cf-email"),
+        "Book title or Amazon link: " + (val("cf-book") || "—"),
+        "Service: " + val("cf-service"),
+        "",
+        val("cf-message")
+      ].join("\n");
+      window.location.href = "mailto:peterfluentstar@gmail.com" +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
       var success = document.getElementById("form-success");
-      if (success && !form.getAttribute("action")) {
-        event.preventDefault();
+      if (success) {
         success.classList.add("show");
-        form.reset();
         success.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     });

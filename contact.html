@@ -66,11 +66,12 @@
 
     <div class="contact-card reveal">
       <h3>Request your free listing review</h3>
-      <div class="form-success" id="form-success">Thank you. Your message has been received, and we will reply within 24 hours with the next step.</div>
-      <!-- Launch note: this form carries data-netlify="true" so Netlify Forms
-           collects submissions with no backend code. On another host, point
-           the form action to the studio's form handler. -->
-      <form id="contact-form" name="contact" method="POST" data-netlify="true" novalidate>
+      <div class="form-success" id="form-success">Your email app is opening with your message ready to send. Press send there, and we will reply within 24 hours.</div>
+      <!-- Launch note: this form opens the visitor's own email app with the
+           message pre-written to peterfluentstar@gmail.com (mailto), so no
+           enquiry can be lost silently. It can be upgraded to a hosted form
+           handler later without changing the page design. -->
+      <form id="contact-form" name="contact" method="POST" novalidate>
         <input type="hidden" name="form-name" value="contact">
         <div class="field">
           <label for="cf-name">Your name *</label>
