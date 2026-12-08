@@ -81,8 +81,34 @@ a:hover{text-decoration:underline}
 
 /* ---------- Hero ---------- */
 .hero{
+  position:relative;overflow:hidden;
   background:linear-gradient(160deg,var(--navy-3),var(--navy) 55%,var(--navy-2));
   color:#fff;padding:84px 0 76px;
+}
+.hero::before{
+  content:"";position:absolute;top:-160px;right:-120px;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(198,161,91,.35),rgba(198,161,91,0) 65%);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;bottom:-220px;left:-140px;width:460px;height:460px;border-radius:50%;
+  background:radial-gradient(circle,rgba(230,205,143,.16),rgba(230,205,143,0) 65%);
+  pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:1}
+.hero-visual{position:relative}
+.hero-badge{
+  position:absolute;background:#fff;color:var(--navy-3);border-radius:12px;
+  padding:11px 16px;box-shadow:0 14px 30px rgba(10,31,54,.35);
+  font-size:14px;font-weight:600;display:flex;align-items:center;gap:9px;line-height:1.3;
+}
+.hero-badge .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:0 0 9px}
+.hero-badge small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.badge-top{top:20px;left:-16px}
+.badge-bottom{bottom:20px;right:-12px}
+@media (max-width:640px){
+  .badge-top{left:8px}
+  .badge-bottom{right:8px}
 }
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .eyebrow{
